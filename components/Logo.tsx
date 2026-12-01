@@ -38,13 +38,13 @@ export default function Logo({ variant = "dark" }: LogoProps) {
   const ringBg = isLight ? "rgba(247,229,217,0.08)" : "rgba(208,107,31,0.08)";
 
   return (
-    <div className="inline-flex items-center gap-3 select-none group">
+    <div className="inline-flex items-center gap-2 sm:gap-3 select-none group min-w-0">
       {/* Inspiring Rising-Horizon & Global Emblem */}
       <svg
         viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 transition-transform duration-500 ease-out group-hover:scale-105"
+        className="w-7 h-7 sm:w-10 sm:h-10 flex-shrink-0 transition-transform duration-500 ease-out group-hover:scale-105"
         aria-hidden="true"
       >
         <defs>
@@ -97,9 +97,9 @@ export default function Logo({ variant = "dark" }: LogoProps) {
       </svg>
 
       {/* Editorial Brand Wordmark */}
-      <div className="flex flex-col leading-none">
+      <div className="flex flex-col leading-none min-w-0">
         <span
-          className="text-xs sm:text-[15px] font-bold tracking-[0.16em] uppercase"
+          className="text-[11px] sm:text-[15px] font-bold tracking-[0.12em] sm:tracking-[0.16em] uppercase truncate"
           style={{
             color: textColor,
             fontFamily: "Georgia, 'Times New Roman', serif",
@@ -107,10 +107,10 @@ export default function Logo({ variant = "dark" }: LogoProps) {
         >
           {mainWord}
         </span>
-        <div className="flex items-center gap-1.5 mt-1">
-          <span className="w-3 h-[1.5px] rounded-full bg-[#D06B1F]" />
+        <div className="flex items-center gap-1.5 mt-0.5 sm:mt-1">
+          <span className="w-2.5 sm:w-3 h-[1.5px] rounded-full bg-[#D06B1F] flex-shrink-0" />
           <span
-            className="text-[9px] sm:text-[10px] font-semibold tracking-[0.26em] uppercase"
+            className="text-[8px] sm:text-[10px] font-semibold tracking-[0.2em] sm:tracking-[0.26em] uppercase truncate"
             style={{ color: subColor }}
           >
             {subWord} &bull; GLOBAL

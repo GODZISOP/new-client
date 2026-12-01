@@ -11,9 +11,9 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pt-4 pb-3.5 flex items-center justify-between gap-3 relative z-30">
+    <header className="w-full max-w-[1380px] mx-auto px-3.5 sm:px-8 lg:px-12 pt-3.5 pb-3 sm:pt-4 sm:pb-3.5 flex items-center justify-between gap-2 sm:gap-3 relative z-30">
       {/* Brand Wordmark / Logo */}
-      <Link href="/" className="flex-shrink-0">
+      <Link href="/" className="min-w-0 flex-shrink">
         <Logo variant="dark" />
       </Link>
 
@@ -75,7 +75,7 @@ export default function Navbar() {
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-4 top-16 z-50 p-5 rounded-3xl bg-[#fbf4ee] border border-[#d06b1f]/20 shadow-xl flex flex-col gap-2 text-sm font-medium text-[#4a2e20]">
+        <div className="md:hidden fixed inset-x-3.5 top-16 z-50 p-4 rounded-3xl bg-[#fbf4ee] border border-[#d06b1f]/25 shadow-2xl flex flex-col gap-1.5 text-sm font-medium text-[#4a2e20]">
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white">
             Home
           </Link>
@@ -85,13 +85,16 @@ export default function Navbar() {
           <Link href="/#mission" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white">
             About Us
           </Link>
-          <Link href="/#featured" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white">
-            Featured
+          <Link href="/#services" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white">
+            Services
+          </Link>
+          <Link href="/#faqs" onClick={() => setMobileMenuOpen(false)} className="p-2.5 rounded-xl hover:bg-white">
+            FAQs
           </Link>
           <Link
             href="/#contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 py-2.5 rounded-full bg-[#4a2e20] text-white text-center text-xs font-semibold"
+            className="mt-2 py-3 rounded-full bg-[#4a2e20] text-white text-center text-xs font-semibold"
           >
             Contact Us
           </Link>

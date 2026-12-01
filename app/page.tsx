@@ -99,17 +99,17 @@ export default function Home() {
 
       {/* SECTION 1: HERO FULL-BLEED EDITORIAL */}
       <section className="w-full">
-        <div className="relative w-full h-[78vh] min-h-[500px] max-h-[700px] overflow-hidden bg-[#c96f24]">
+        <div className="relative w-full min-h-[540px] sm:h-[78vh] sm:max-h-[700px] overflow-hidden bg-[#c96f24] flex flex-col justify-end">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/hero.jpg"
             alt={companyName}
-            className="w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
 
           {/* Bottom Content Row inside Hero */}
-          <div className="absolute inset-x-0 bottom-0 max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pb-6 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="relative z-10 w-full max-w-[1380px] mx-auto px-4 sm:px-8 lg:px-12 pt-28 pb-6 sm:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6">
             {/* Left: Editorial Headline */}
             <div className="max-w-md text-white">
               <h1 className="text-2xl sm:text-4xl font-normal tracking-tight leading-[1.15]">
@@ -118,13 +118,13 @@ export default function Home() {
               <p className="text-sm sm:text-xl font-light text-white/95 mt-1">
                 {config.heroSubtitle || "For every shape, every shade"}
               </p>
-              <span className="inline-block mt-3 text-[11px] tracking-wider text-white/80">
+              <span className="inline-block mt-2.5 sm:mt-3 text-[11px] tracking-wider text-white/80">
                 {config.eyebrowStandard || `@${companyName.toLowerCase().replace(/\s+/g, "")}`}
               </span>
             </div>
 
             {/* Right: Floating Frosted Product Card */}
-            <div className="flex flex-col items-start sm:items-end gap-2.5 max-w-[260px] w-full">
+            <div className="flex flex-col items-start sm:items-end gap-2 max-w-[230px] sm:max-w-[260px] w-full">
               <div className="flex flex-wrap gap-1.5">
                 {heroTags.map((tag, i) => (
                   <span
@@ -138,17 +138,17 @@ export default function Home() {
 
               <Link
                 href={heroProductHref}
-                className="w-full p-4 rounded-2xl bg-white/25 hover:bg-white/35 backdrop-blur-xl border border-white/45 text-white transition-colors relative group"
+                className="w-full p-3 sm:p-4 rounded-2xl bg-white/25 hover:bg-white/35 backdrop-blur-xl border border-white/45 text-white transition-colors relative group"
               >
-                <span className="w-6 h-6 rounded-full bg-white text-[#2e1d14] flex items-center justify-center absolute top-3 right-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <span className="w-6 h-6 rounded-full bg-white text-[#2e1d14] flex items-center justify-center absolute top-2.5 right-2.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
-                <div className="text-center pr-4">
-                  <div className="text-sm sm:text-base font-medium leading-tight">
+                <div className="text-center pr-5">
+                  <div className="text-xs sm:text-base font-medium leading-tight">
                     {heroFeatured?.name || "Peach Lip Scrub"}
                   </div>
                 </div>
-                <div className="mt-3 w-full h-24 rounded-xl overflow-hidden bg-white/20 flex items-center justify-center">
+                <div className="mt-2.5 w-full h-16 sm:h-24 rounded-xl overflow-hidden bg-white/20 flex items-center justify-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={heroFeatured?.image || "/images/banner-scrub.jpg"}
@@ -179,32 +179,32 @@ export default function Home() {
             </div>
 
             {/* Structured Official Entity & Owner Card */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-[#fbf4ee] border border-[#4a2e20]/10 space-y-3 text-xs">
-              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#4a2e20]/10">
+            <div className="p-4 sm:p-6 rounded-3xl bg-[#fbf4ee] border border-[#4a2e20]/10 space-y-3 text-xs">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 pb-2.5 border-b border-[#4a2e20]/10">
                 <span className="text-[#7a5d4d] uppercase tracking-wider font-medium">Legal Entity</span>
-                <span className="font-semibold text-[#2e1d14] text-right">{companyName}</span>
+                <span className="font-semibold text-[#2e1d14] sm:text-right">{companyName}</span>
               </div>
-              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#4a2e20]/10">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 pb-2.5 border-b border-[#4a2e20]/10">
                 <span className="text-[#7a5d4d] uppercase tracking-wider font-medium">Managing Member</span>
-                <span className="font-semibold text-[#2e1d14] text-right">
+                <span className="font-semibold text-[#2e1d14] sm:text-right">
                   {config.ownerFullName || "Yasir Bashir"}
                 </span>
               </div>
-              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#4a2e20]/10">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 pb-2.5 border-b border-[#4a2e20]/10">
                 <span className="text-[#7a5d4d] uppercase tracking-wider font-medium">Registration</span>
-                <span className="font-semibold text-[#2e1d14] text-right">
+                <span className="font-semibold text-[#2e1d14] sm:text-right">
                   {config.address?.jurisdiction || "Florida LLC • Filing #L26000125711"}
                 </span>
               </div>
-              <div className="flex justify-between gap-4 pb-2.5 border-b border-[#4a2e20]/10">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4 pb-2.5 border-b border-[#4a2e20]/10">
                 <span className="text-[#7a5d4d] uppercase tracking-wider font-medium">Principal Office</span>
-                <span className="font-semibold text-[#2e1d14] text-right max-w-[230px]">
+                <span className="font-semibold text-[#2e1d14] sm:text-right sm:max-w-[230px]">
                   {config.address?.full || "1317 EDGEWATER DR #5401, ORLANDO, FL. US 32804"}
                 </span>
               </div>
-              <div className="flex justify-between gap-4">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <span className="text-[#7a5d4d] uppercase tracking-wider font-medium">Contact</span>
-                <span className="font-semibold text-[#2e1d14] text-right">
+                <span className="font-semibold text-[#2e1d14] sm:text-right break-words">
                   {config.email || "info@newdeals.global"} &bull; {config.phonePrimary || "+1 (512) 678-5674"}
                 </span>
               </div>
@@ -265,7 +265,7 @@ export default function Home() {
       </section>
 
       {/* SECTION 3: FULL-WIDTH FEATURE BANNER */}
-      <section className="w-full relative h-[520px] sm:h-[620px] overflow-hidden bg-[#c86a1f]">
+      <section className="w-full relative h-[460px] sm:h-[620px] overflow-hidden bg-[#c86a1f]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/banner-scrub.jpg"
@@ -275,14 +275,14 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20" />
 
         {/* Centered Brand Wordmark */}
-        <div className="absolute inset-x-0 top-10 sm:top-14 text-center px-4">
-          <span className="text-lg sm:text-2xl font-medium tracking-[0.28em] uppercase text-white/95 drop-shadow">
+        <div className="absolute inset-x-0 top-8 sm:top-14 text-center px-4">
+          <span className="text-base sm:text-2xl font-medium tracking-[0.24em] sm:tracking-[0.28em] uppercase text-white/95 drop-shadow">
             {companyName}
           </span>
         </div>
 
         {/* Bottom-Left Frosted Product Card */}
-        <div className="absolute left-4 sm:left-10 lg:left-14 bottom-6 sm:bottom-10 max-w-[260px] w-full">
+        <div className="absolute left-4 right-4 sm:right-auto sm:left-10 lg:left-14 bottom-5 sm:bottom-10 sm:max-w-[260px]">
           <div className="flex flex-wrap gap-1.5 mb-2">
             {heroTags.map((tag, i) => (
               <span
