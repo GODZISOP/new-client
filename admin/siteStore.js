@@ -20,7 +20,7 @@ export const baseSiteConfig = {
   phoneDirectTel: '+15126785674',
   whatsappNumber: '15126785674',
   whatsappDisplay: '+1 (512) 678-5674',
-  email: 'info@akrubisllc.com',
+  email: 'info@dailynewdealsllc.com',
   emailSecondary: '',
   website: 'www.dailynewdealsllc.com',
   ownerFullName: 'Yasir Bashir',
