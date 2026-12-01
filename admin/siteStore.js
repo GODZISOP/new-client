@@ -20,9 +20,9 @@ export const baseSiteConfig = {
   phoneDirectTel: '+15126785674',
   whatsappNumber: '15126785674',
   whatsappDisplay: '+1 (512) 678-5674',
-  email: 'info@dailynewdealsllc.com',
+  email: 'info@newdeals.global',
   emailSecondary: '',
-  website: 'www.dailynewdealsllc.com',
+  website: 'www.newdeals.global',
   ownerFullName: 'Yasir Bashir',
   ownerName: 'Yasir Bashir',
 
@@ -119,8 +119,8 @@ export const baseSiteConfig = {
     newsletterSuccess: '',
     copyrightSuffix: 'All rights reserved.',
     managedByLabel: 'DAILY NEW DEALS LLC',
-    websiteUrl: 'https://www.dailynewdealsllc.com',
-    domain: 'dailynewdealsllc.com',
+    websiteUrl: 'https://newdeals.global',
+    domain: 'newdeals.global',
     socials: [
       { label: 'Facebook', url: '' },
       { label: 'Instagram', url: '' },
