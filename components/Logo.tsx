@@ -15,7 +15,7 @@ export default function Logo({ variant = "dark" }: LogoProps) {
   const words = rawName.trim().split(/\s+/);
   const hasLlc = words.length > 1 && /^(LLC|L\.L\.C\.|INC\.?|LTD\.?)$/i.test(words[words.length - 1]);
   const mainWord = hasLlc ? words.slice(0, -1).join(" ") : rawName;
-  const subWord = hasLlc ? words[words.length - 1] : "FLORIDA LLC";
+  const subWord = hasLlc ? words[words.length - 1] : "GLOBAL";
 
   if (config.logo) {
     return (
@@ -34,57 +34,88 @@ export default function Logo({ variant = "dark" }: LogoProps) {
 
   const textColor = isLight ? "#F7E5D9" : "#2E1D14";
   const subColor = isLight ? "#E5A952" : "#B55512";
-  const frameBg = isLight ? "#F7E5D9" : "#4A2E20";
-  const dStroke = isLight ? "#4A2E20" : "#F7E5D9";
+  const horizonColor = isLight ? "#F7E5D9" : "#4A2E20";
+  const ringBg = isLight ? "rgba(247,229,217,0.08)" : "rgba(208,107,31,0.08)";
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none group">
-      {/* Daily New Deals Rounded Emblem */}
+    <div className="inline-flex items-center gap-3 select-none group">
+      {/* Inspiring Rising-Horizon & Global Emblem */}
       <svg
         viewBox="0 0 48 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0 transition-transform duration-300 ease-out group-hover:scale-105"
+        className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0 transition-transform duration-500 ease-out group-hover:scale-105"
         aria-hidden="true"
       >
-        <rect width="48" height="48" rx="12" fill={frameBg} />
-        <rect
-          x="6.5"
-          y="6.5"
-          width="35"
-          height="35"
-          rx="8.5"
-          stroke="#D06B1F"
+        <defs>
+          <linearGradient id={`dnd-sun-${variant}`} x1="12" y1="12" x2="38" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F2B863" />
+            <stop offset="55%" stopColor="#D06B1F" />
+            <stop offset="100%" stopColor="#9A3F12" />
+          </linearGradient>
+        </defs>
+
+        {/* Outer Global Ring */}
+        <circle
+          cx="24"
+          cy="24"
+          r="20.5"
+          fill={ringBg}
+          stroke={`url(#dnd-sun-${variant})`}
+          strokeWidth="1.9"
+        />
+
+        {/* Rising Sun / Daily Deal Dome */}
+        <path
+          d="M13.5 25C13.5 18.8 18.2 14.5 24 14.5C29.8 14.5 34.5 18.8 34.5 25"
+          fill={`url(#dnd-sun-${variant})`}
+        />
+
+        {/* Sun Rays (Daily Freshness) */}
+        <path
+          d="M24 8.5V11.2M13.2 12.6L15.1 14.6M34.8 12.6L32.9 14.6"
+          stroke="#E5A952"
           strokeWidth="1.8"
-          fill="#D06B1F"
-          fillOpacity="0.14"
+          strokeLinecap="round"
         />
+
+        {/* Global Horizon Curve */}
         <path
-          d="M15.5 16H23C28.2 16 32 19.4 32 24C32 28.6 28.2 32 23 32H15.5V16Z"
-          stroke={dStroke}
-          strokeWidth="2.2"
-          strokeLinejoin="round"
+          d="M8.5 27.5C15.5 23.5 32.5 23.5 39.5 27.5"
+          stroke={horizonColor}
+          strokeWidth="2"
+          strokeLinecap="round"
         />
+
+        {/* Lower Latitude Arc */}
         <path
-          d="M20.5 21H23.5C25.5 21 26.8 22.2 26.8 24C26.8 25.8 25.5 27 23.5 27H20.5V21Z"
-          fill="#E5A952"
+          d="M14.5 33.5C19 35.8 29 35.8 33.5 33.5"
+          stroke={`url(#dnd-sun-${variant})`}
+          strokeWidth="1.7"
+          strokeLinecap="round"
         />
       </svg>
 
-      {/* Brand Wordmark */}
+      {/* Editorial Brand Wordmark */}
       <div className="flex flex-col leading-none">
         <span
-          className="text-xs sm:text-sm font-bold tracking-[0.14em] uppercase"
-          style={{ color: textColor }}
+          className="text-xs sm:text-[15px] font-bold tracking-[0.16em] uppercase"
+          style={{
+            color: textColor,
+            fontFamily: "Georgia, 'Times New Roman', serif",
+          }}
         >
           {mainWord}
         </span>
-        <span
-          className="text-[9px] sm:text-[10px] font-semibold tracking-[0.26em] uppercase mt-0.5"
-          style={{ color: subColor }}
-        >
-          {subWord}
-        </span>
+        <div className="flex items-center gap-1.5 mt-1">
+          <span className="w-3 h-[1.5px] rounded-full bg-[#D06B1F]" />
+          <span
+            className="text-[9px] sm:text-[10px] font-semibold tracking-[0.26em] uppercase"
+            style={{ color: subColor }}
+          >
+            {subWord} &bull; GLOBAL
+          </span>
+        </div>
       </div>
     </div>
   );
