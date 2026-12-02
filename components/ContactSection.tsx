@@ -20,7 +20,7 @@ export default function ContactSection() {
 
   const companyName = config.companyName || "DAILY NEW DEALS LLC";
   const ownerName = config.ownerFullName || config.ownerName || "Yasir Bashir";
-  const email = config.email || "info@newdeals.global";
+  const email = config.email || "Info.Dailynewdeals@gmail.com";
   const phone = config.phonePrimary || "+1 (512) 678-5674";
   const phoneTel = config.phonePrimaryTel || "+15126785674";
   const fullAddress =

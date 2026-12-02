@@ -205,7 +205,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                 <span className="text-[#7a5d4d] uppercase tracking-wider font-medium">Contact</span>
                 <span className="font-semibold text-[#2e1d14] sm:text-right break-words">
-                  {config.email || "info@newdeals.global"} &bull; {config.phonePrimary || "+1 (512) 678-5674"}
+                  {config.email || "Info.Dailynewdeals@gmail.com"} &bull; {config.phonePrimary || "+1 (512) 678-5674"}
                 </span>
               </div>
             </div>

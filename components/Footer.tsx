@@ -9,7 +9,7 @@ export default function Footer() {
   const { config } = useSiteConfig();
   const companyName = config.companyName || "DAILY NEW DEALS LLC";
   const ownerName = config.ownerFullName || config.ownerName || "Yasir Bashir";
-  const email = config.email || "info@newdeals.global";
+  const email = config.email || "Info.Dailynewdeals@gmail.com";
   const phone = config.phonePrimary || "+1 (512) 678-5674";
   const fullAddress =
     config.address?.full || "1317 EDGEWATER DR #5401, ORLANDO, FL. US 32804";
