@@ -22,6 +22,7 @@ import {
   saveWebsiteConfig,
   syncLocalSitesToSupabase,
   testSupabaseConnection,
+  updateOwnPassword,
   updateSuperAdminPassword,
   verifySavedSession,
 } from './siteStore';
@@ -34,6 +35,7 @@ const CONFIG_TABS = [
   { id: 'contact-page', label: '04. Contact Us Section' },
   { id: 'footer', label: '05. Footer Section' },
   { id: 'products', label: '06. Products Catalog' },
+  { id: 'account', label: '07. Account & Password' },
 ];
 
 const SUPER_ADMIN_TABS = [
@@ -683,6 +685,29 @@ export default function AdminPanel({ onExitAdmin }) {
       setTimeout(() => setCopiedSlug(''), 2200);
     } catch (err) {
       showNotice('Clipboard permission denied. Copy manually from the form.', 'error');
+    }
+  };
+
+  const handleUpdateOwnPassword = async (e) => {
+    e.preventDefault();
+    if (pwForm.next !== pwForm.confirm) {
+      showNotice('New password and confirmation do not match.', 'error');
+      return;
+    }
+    setSaving(true);
+    try {
+      const nextSession = await updateOwnPassword(
+        pwForm.current,
+        pwForm.next,
+        session
+      );
+      setSession(nextSession);
+      setPwForm({ current: '', next: '', confirm: '' });
+      showNotice('Your login password has been updated.');
+    } catch (err) {
+      showNotice(err.message || 'Could not update password.', 'error');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -1888,6 +1913,68 @@ export default function AdminPanel({ onExitAdmin }) {
                   ))}
                 </div>
               )}
+            </form>
+          )}
+
+          {/* 07. Account & Password (Client & Super Admin) */}
+          {activeTab === 'account' && (
+            <form onSubmit={handleUpdateOwnPassword} className="adm-card">
+              <div className="adm-card-header">
+                <div>
+                  <h2 className="adm-card-title">07. Account &amp; Password</h2>
+                  <p className="adm-card-subtitle">
+                    Update your own admin panel login password. Signed in as{' '}
+                    <span className="adm-mono">{session.email}</span> (
+                    {isSuperAdmin ? 'Super Admin' : 'Client Access'}).
+                  </p>
+                </div>
+              </div>
+
+              <div className="adm-form-grid">
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label">Current Password *</label>
+                  <input
+                    type="password"
+                    required
+                    className="adm-input"
+                    placeholder="Enter current password"
+                    value={pwForm.current}
+                    onChange={(e) => setPwForm({ ...pwForm, current: e.target.value })}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">New Password (min 6 characters) *</label>
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    className="adm-input"
+                    placeholder="Enter new password"
+                    value={pwForm.next}
+                    onChange={(e) => setPwForm({ ...pwForm, next: e.target.value })}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">Confirm New Password *</label>
+                  <input
+                    type="password"
+                    required
+                    minLength={6}
+                    className="adm-input"
+                    placeholder="Re-enter new password"
+                    value={pwForm.confirm}
+                    onChange={(e) => setPwForm({ ...pwForm, confirm: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div style={{ marginTop: '16px', display: 'flex', justifyContent: 'flex-end' }}>
+                <button type="submit" disabled={saving} className="adm-btn adm-btn-primary">
+                  <span>{saving ? 'Updating...' : 'Update Password'}</span>
+                </button>
+              </div>
             </form>
           )}
 

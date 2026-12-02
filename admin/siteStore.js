@@ -1130,6 +1130,68 @@ export async function saveClientAccess({ slug, clientEmail, clientPassword }, ac
   };
 }
 
+export async function updateOwnPassword(currentPassword, newPassword, actor) {
+  if (!actor || !actor.email) {
+    throw new Error('Login required.');
+  }
+  if (!newPassword || newPassword.length < 6) {
+    throw new Error('New password must be at least 6 characters.');
+  }
+
+  const cleanEmail = String(actor.email || '').toLowerCase();
+  const oldHash = await normalizeAuthHash(cleanEmail, currentPassword);
+  const newHash = await hashPassword(newPassword);
+
+  if (oldHash !== actor.passwordHash) {
+    throw new Error('Current password is incorrect.');
+  }
+
+  const users = await ensureLocalUsersSeeded();
+  const actorRpcEmail = (actor.rpcEmail || actor.email).toLowerCase();
+  const updatedUsers = users.map((u) =>
+    u.email.toLowerCase() === cleanEmail ? { ...u, passwordHash: newHash } : u
+  );
+  writeLocalUsers(updatedUsers);
+
+  if (actor.role === 'client' && actor.assignedSlug) {
+    const all = readLocalWebsites();
+    const idx = all.findIndex((w) => w.slug === sanitizeSlug(actor.assignedSlug));
+    if (idx !== -1) {
+      all[idx] = { ...all[idx], clientAccessCode: newPassword, updatedAt: new Date().toISOString() };
+      writeLocalWebsites(all);
+    }
+  }
+
+  const client = getSupabaseClient();
+  if (client) {
+    const { data, error } = await client.rpc('cms_update_own_password', {
+      p_actor_email: actorRpcEmail,
+      p_old_password_hash: oldHash,
+      p_new_password_hash: newHash,
+      p_new_plain: actor.role === 'client' ? newPassword : null,
+    });
+    if (error) {
+      if (actor.role === 'super_admin') {
+        const fb = await client.rpc('cms_update_super_admin_password', {
+          p_actor_email: actorRpcEmail,
+          p_old_password_hash: oldHash,
+          p_new_password_hash: newHash,
+        });
+        if (fb.error) throw new Error(fb.error.message);
+        if (fb.data && fb.data.ok === false) throw new Error(fb.data.error);
+      } else {
+        throw new Error(error.message || 'Failed to update password in Supabase.');
+      }
+    } else if (data && data.ok === false) {
+      throw new Error(data.error || 'Failed to update password.');
+    }
+  }
+
+  const nextSession = { ...actor, passwordHash: newHash };
+  saveSession(nextSession);
+  return nextSession;
+}
+
 export async function updateSuperAdminPassword(currentPassword, newPassword, actor) {
   if (actor?.role !== 'super_admin') {
     throw new Error('Super Admin login required.');

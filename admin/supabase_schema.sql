@@ -337,10 +337,50 @@ begin
 end;
 $$;
 
+create or replace function public.cms_update_own_password(
+  p_actor_email text,
+  p_old_password_hash text,
+  p_new_password_hash text,
+  p_new_plain text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user record;
+begin
+  select * into v_user
+  from public.admin_users
+  where lower(email) = lower(trim(p_actor_email))
+    and password_hash = p_old_password_hash
+  limit 1;
+
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'Current password is incorrect');
+  end if;
+
+  update public.admin_users
+  set password_hash = p_new_password_hash
+  where id = v_user.id;
+
+  if v_user.role = 'client' and v_user.assigned_slug is not null and p_new_plain is not null then
+    update public.websites
+    set client_access_code = p_new_plain,
+        updated_at = now()
+    where slug = v_user.assigned_slug;
+  end if;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
 grant execute on function public.cms_bootstrap_super_admin(text, text) to anon, authenticated;
 grant execute on function public.cms_login(text, text) to anon, authenticated;
 grant execute on function public.cms_upsert_website(text, text, text, text, text, jsonb, text, text) to anon, authenticated;
 grant execute on function public.cms_delete_website(text, text, text) to anon, authenticated;
 grant execute on function public.cms_set_client_access(text, text, text, text, text, text) to anon, authenticated;
 grant execute on function public.cms_update_super_admin_password(text, text, text) to anon, authenticated;
+grant execute on function public.cms_update_own_password(text, text, text, text) to anon, authenticated;
 
