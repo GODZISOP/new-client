@@ -9,28 +9,23 @@ export default function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const companyName = config.companyName || "DAILY NEW DEALS LLC";
 
-  const faqs = [
-    {
-      q: "Are all products sourced from authorized brands & distributors?",
-      a: `Yes. ${companyName} procures consumer goods and personal care products exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.`,
-    },
-    {
-      q: "Do you supply retail-ready and Amazon FBA compliant inventory?",
-      a: "All products in our catalog—including lip care, body scrubs, hair care, and facial serums—are prepared to meet retail and Amazon FBA wholesale quality and packaging standards.",
-    },
-    {
-      q: "Can brands and suppliers partner for wholesale or private label?",
-      a: `Yes. Alongside wholesale trade and distribution, ${companyName} collaborates on product sourcing, private label branding, import, export, and general trading.`,
-    },
-    {
-      q: "How can I request wholesale pricing or bulk case quantities?",
-      a: "Click any product to view its detail page, add items to your Inquiry Bag, or submit a direct inquiry through the contact form below. Our purchasing team responds promptly.",
-    },
-    {
-      q: "What product categories do you currently focus on?",
-      a: "Our active catalog covers lip care, body care, hair care, facial skincare, and curated multi-pack consumer essentials ready for e-commerce and retail distribution.",
-    },
-  ];
+  const faqs =
+    Array.isArray(config.faqSection?.items) && config.faqSection.items.length > 0
+      ? config.faqSection.items
+      : [
+          {
+            q: "Are all products sourced from authorized brands & distributors?",
+            a: `Yes. ${companyName} procures consumer goods and personal care products exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.`,
+          },
+          {
+            q: "Do you supply retail-ready and Amazon FBA compliant inventory?",
+            a: "All products in our catalog—including lip care, body scrubs, hair care, and facial serums—are prepared to meet retail and Amazon FBA wholesale quality and packaging standards.",
+          },
+          {
+            q: "Can brands and suppliers partner for wholesale or private label?",
+            a: `Yes. Alongside wholesale trade and distribution, ${companyName} collaborates on product sourcing, private label branding, import, export, and general trading.`,
+          },
+        ];
 
   return (
     <section
@@ -44,7 +39,7 @@ export default function FaqSection() {
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#edd3c1]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/banner-scrub.jpg"
+                src={config.faqSection?.image || "/images/banner-scrub.jpg"}
                 alt={`${companyName} Product Highlights`}
                 className="w-full h-full object-cover object-center"
               />
@@ -55,10 +50,10 @@ export default function FaqSection() {
         {/* Right: Clean Editorial FAQ Accordion */}
         <div className="lg:col-span-6 flex flex-col">
           <span className="text-[11px] font-semibold uppercase tracking-widest text-[#b55512] mb-1.5">
-            Questions &amp; Quality Standards
+            {config.faqSection?.eyebrow || "Questions & Quality Standards"}
           </span>
           <h2 className="text-2xl sm:text-3xl font-semibold text-[#2e1d14] tracking-tight mb-5">
-            Frequently Asked Questions
+            {config.faqSection?.heading || "Frequently Asked Questions"}
           </h2>
 
           <div className="border-t border-[#4a2e20]/20">

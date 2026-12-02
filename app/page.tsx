@@ -65,23 +65,23 @@ export default function Home() {
 
   const categoryCards = [
     {
-      label: config.about?.cards?.[0]?.title || "hair",
-      image: "/images/cat-hair.jpg",
+      label: config.categoryCards?.[0]?.label || "hair",
+      image: config.categoryCards?.[0]?.image || "/images/cat-hair.jpg",
       href: "/products",
     },
     {
-      label: config.about?.cards?.[1]?.title || "body",
-      image: "/images/cat-body.jpg",
+      label: config.categoryCards?.[1]?.label || "body",
+      image: config.categoryCards?.[1]?.image || "/images/cat-body.jpg",
       href: "/products",
     },
     {
-      label: config.about?.cards?.[2]?.title || "face",
-      image: "/images/cat-face.jpg",
+      label: config.categoryCards?.[2]?.label || "face",
+      image: config.categoryCards?.[2]?.image || "/images/cat-face.jpg",
       href: "/products",
     },
     {
-      label: config.about?.cards?.[3]?.title || "other",
-      image: "/images/cat-other.jpg",
+      label: config.categoryCards?.[3]?.label || "other",
+      image: config.categoryCards?.[3]?.image || "/images/cat-other.jpg",
       href: "/products",
     },
   ];
@@ -102,7 +102,7 @@ export default function Home() {
         <div className="relative w-full min-h-[540px] sm:h-[78vh] sm:max-h-[700px] overflow-hidden bg-[#c96f24] flex flex-col justify-end">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/hero.jpg"
+            src={config.heroImage || "/images/hero.jpg"}
             alt={companyName}
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
@@ -268,7 +268,7 @@ export default function Home() {
       <section className="w-full relative h-[460px] sm:h-[620px] overflow-hidden bg-[#c86a1f]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/banner-scrub.jpg"
+          src={config.bannerImage || "/images/banner-scrub.jpg"}
           alt={heroFeatured?.name || companyName}
           className="w-full h-full object-cover object-center"
         />
@@ -277,7 +277,7 @@ export default function Home() {
         {/* Centered Brand Wordmark */}
         <div className="absolute inset-x-0 top-8 sm:top-14 text-center px-4">
           <span className="text-base sm:text-2xl font-medium tracking-[0.24em] sm:tracking-[0.28em] uppercase text-white/95 drop-shadow">
-            {companyName}
+            {config.about?.bannerEyebrow || companyName}
           </span>
         </div>
 

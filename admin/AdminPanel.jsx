@@ -29,9 +29,9 @@ import {
 import './admin.css';
 
 const CONFIG_TABS = [
-  { id: 'identity', label: '01. Header, Logo & Hero' },
-  { id: 'contact-info', label: '02. Phone, Email & Details' },
-  { id: 'about', label: '03. Scope & Services' },
+  { id: 'identity', label: '01. Brand, Logo & Hero' },
+  { id: 'contact-info', label: '02. Phone, Email & Legal Info' },
+  { id: 'about', label: '03. About, Services & FAQs' },
   { id: 'contact-page', label: '04. Contact Us Section' },
   { id: 'footer', label: '05. Footer Section' },
   { id: 'products', label: '06. Products Catalog' },
@@ -434,6 +434,57 @@ export default function AdminPanel({ onExitAdmin }) {
     } catch (err) {
       showNotice(err.message || 'Unable to process image.', 'error');
     }
+  };
+
+  const handleSectionImageUpload = async (event, applyUrl) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await optimizeImageFile(file);
+      applyUrl(dataUrl);
+      showNotice('Section image uploaded. Click "Save Changes" to publish.');
+    } catch (err) {
+      showNotice(err.message || 'Unable to process image.', 'error');
+    }
+  };
+
+  const updateCategoryCard = (index, field, value) => {
+    setDraftConfig((prev) => {
+      const cards = Array.isArray(prev.categoryCards) ? [...prev.categoryCards] : [];
+      cards[index] = { ...(cards[index] || {}), [field]: value };
+      return { ...prev, categoryCards: cards };
+    });
+  };
+
+  const updateFaqItem = (index, field, value) => {
+    setDraftConfig((prev) => {
+      const faqSection = { ...(prev.faqSection || {}) };
+      const items = Array.isArray(faqSection.items) ? [...faqSection.items] : [];
+      items[index] = { ...(items[index] || {}), [field]: value };
+      faqSection.items = items;
+      return { ...prev, faqSection };
+    });
+  };
+
+  const addFaqItem = () => {
+    setDraftConfig((prev) => {
+      const faqSection = { ...(prev.faqSection || {}) };
+      const items = Array.isArray(faqSection.items) ? [...faqSection.items] : [];
+      items.push({ q: 'New question?', a: 'Answer here...' });
+      faqSection.items = items;
+      return { ...prev, faqSection };
+    });
+  };
+
+  const removeFaqItem = (index) => {
+    setDraftConfig((prev) => {
+      const faqSection = { ...(prev.faqSection || {}) };
+      const items = Array.isArray(faqSection.items) ? [...faqSection.items] : [];
+      items.splice(index, 1);
+      faqSection.items = items;
+      return { ...prev, faqSection };
+    });
   };
 
   const updateSocialUrl = (index, url) => {
@@ -1069,14 +1120,14 @@ export default function AdminPanel({ onExitAdmin }) {
             </div>
           )}
 
-          {/* 01. Header, Logo & Hero */}
+          {/* 01. Brand, Logo & Hero */}
           {activeTab === 'identity' && (
             <form onSubmit={handleSaveCurrentSite} className="adm-card">
               <div className="adm-card-header">
                 <div>
-                  <h2 className="adm-card-title">01. Header, Logo &amp; Hero</h2>
+                  <h2 className="adm-card-title">01. Brand, Logo &amp; Hero</h2>
                   <p className="adm-card-subtitle">
-                    Matches the top navbar, RG logo, and opening hero section of Rehman Global Trading LLC.
+                    Controls the Navbar logo, Hero headline, Hero photo, Feature Banner photo, and 3 Hero tags for DAILY NEW DEALS LLC.
                   </p>
                 </div>
                 <span className="adm-status-pill adm-mono">slug: {selectedSlug}</span>
@@ -1087,88 +1138,121 @@ export default function AdminPanel({ onExitAdmin }) {
                   <label className="adm-label">1.1 Company Name</label>
                   <input
                     className="adm-input"
-                    placeholder="Rehman Global Trading LLC"
+                    placeholder="DAILY NEW DEALS LLC"
                     value={draftConfig.companyName || ''}
                     onChange={(e) => handleCompanyNameChange(e.target.value)}
                   />
                   <span className="adm-help">
-                    Shown in Navbar Logo, Hero, Scope Section, Contact Us &amp; Footer
+                    Shown in Navbar Logo, Hero, About Us, Contact Us &amp; Footer
                   </span>
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">1.2 Navbar Subtitle / Tagline</label>
+                  <label className="adm-label">1.2 Tagline</label>
                   <input
                     className="adm-input"
-                    placeholder="E-Commerce & Wholesale Trading"
+                    placeholder="Amazon FBA Wholesale & E-Commerce"
                     value={draftConfig.tagline || ''}
                     onChange={(e) => updateConfigField('tagline', e.target.value)}
                   />
-                  <span className="adm-help">Website metadata &amp; custom header tagline</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.2b Contact Person / Management Name</label>
+                  <label className="adm-label">1.2b Managing Member / Owner Name</label>
                   <input
                     className="adm-input"
-                    placeholder="Mr Ateeq Ul Rehman"
+                    placeholder="Yasir Bashir"
                     value={draftConfig.ownerFullName || draftConfig.ownerName || ''}
                     onChange={(e) => handleOwnerNameChange(e.target.value)}
                   />
-                  <span className="adm-help">
-                    Shown in Contact Us (&quot;{draftConfig.ownerFullName || draftConfig.ownerName || 'Mr Ateeq Ul Rehman'}&quot;) &amp; Footer (&quot;Contact Person&quot;)
-                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label">1.3 Primary Phone Number</label>
                   <input
                     className="adm-input"
-                    placeholder="+92 301 7457786"
+                    placeholder="+1 (512) 678-5674"
                     value={draftConfig.phonePrimary || ''}
                     onChange={(e) => handleMainPhoneChange(e.target.value)}
                   />
-                  <span className="adm-help">
-                    Shown in Mobile Menu, Contact Us &amp; Footer. Auto call link: tel:{draftConfig.phonePrimaryTel || ''}
-                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.4 Hero Top Badge Pill</label>
+                  <label className="adm-label">1.4 Hero Sub-Label</label>
                   <input
                     className="adm-input"
-                    placeholder="Rehman Global Trading LLC • E-Commerce & Wholesale Trading"
+                    placeholder="DAILY NEW DEALS LLC • Florida LLC"
                     value={draftConfig.eyebrowStandard || ''}
                     onChange={(e) => updateConfigField('eyebrowStandard', e.target.value)}
                   />
-                  <span className="adm-help">
-                    Pill badge directly above the Hero headline
-                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label">1.5 Hero Main Heading</label>
                   <input
                     className="adm-input"
-                    placeholder="WHOLESALE TRADE, E-COMMERCE & PRODUCT SOURCING ON AMAZON"
+                    placeholder="Whole body & consumer care"
                     value={draftConfig.heroTitle ?? ''}
                     onChange={(e) => updateConfigField('heroTitle', e.target.value)}
                   />
-                  <span className="adm-help">Large headline inside the opening Hero section</span>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.6 Hero Description Paragraph</label>
+                  <label className="adm-label">1.6 Hero Subtitle</label>
                   <textarea
                     className="adm-textarea"
+                    rows={2}
                     value={draftConfig.heroSubtitle || ''}
                     onChange={(e) => updateConfigField('heroSubtitle', e.target.value)}
                   />
-                  <span className="adm-help">Paragraph below the main heading in the Hero section</span>
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">1.7a Hero Background Image</label>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <input
+                      className="adm-input adm-mono"
+                      style={{ flex: 1 }}
+                      placeholder="/images/hero.jpg"
+                      value={draftConfig.heroImage || ''}
+                      onChange={(e) => updateConfigField('heroImage', e.target.value)}
+                    />
+                    <label className="adm-btn adm-btn-secondary adm-btn-sm" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                      <span>Upload</span>
+                      <input
+                        type="file"
+                        accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.avif"
+                        onChange={(e) => handleSectionImageUpload(e, (url) => updateConfigField('heroImage', url))}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">1.7b Full-Width Feature Banner Image</label>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <input
+                      className="adm-input adm-mono"
+                      style={{ flex: 1 }}
+                      placeholder="/images/banner-scrub.jpg"
+                      value={draftConfig.bannerImage || ''}
+                      onChange={(e) => updateConfigField('bannerImage', e.target.value)}
+                    />
+                    <label className="adm-btn adm-btn-secondary adm-btn-sm" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                      <span>Upload</span>
+                      <input
+                        type="file"
+                        accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.avif"
+                        onChange={(e) => handleSectionImageUpload(e, (url) => updateConfigField('bannerImage', url))}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
+                  </div>
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">1.7 Website Logo URL or Upload (Optional)</label>
+                  <label className="adm-label">1.7c Custom Logo URL or Upload (Optional)</label>
                   <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
                     <input
                       className="adm-input adm-mono"
@@ -1181,7 +1265,7 @@ export default function AdminPanel({ onExitAdmin }) {
                       <span>Upload Logo File</span>
                       <input
                         type="file"
-                        accept="image/png,image/jpeg,image/svg+xml,image/webp"
+                        accept="image/*,.png,.jpg,.jpeg,.webp,.svg"
                         onChange={handleLogoFileUpload}
                         style={{ display: 'none' }}
                       />
@@ -1196,35 +1280,24 @@ export default function AdminPanel({ onExitAdmin }) {
                       </button>
                     )}
                   </div>
-                  <span className="adm-help">
-                    Website: Header &amp; Footer logo image (upload PNG/SVG/JPG or paste URL)
-                  </span>
                 </div>
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    1.8 Hero Floating Cards (3 Cards on Right)
+                    1.8 Hero Floating Card Tags (3 Pills)
                   </label>
                   <div className="adm-form-grid" style={{ gap: '12px' }}>
                     {[0, 1, 2].map((idx) => {
                       const hc = draftConfig.heroCards?.[idx] || { title: '', subtitle: '' };
                       return (
                         <div key={idx} className="adm-subblock">
-                          <div className="adm-subblock-title">Hero Card 0{idx + 1}</div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                            <input
-                              className="adm-input"
-                              placeholder="Card Title"
-                              value={hc.title || ''}
-                              onChange={(e) => updateHeroCard(idx, 'title', e.target.value)}
-                            />
-                            <input
-                              className="adm-input"
-                              placeholder="Card Subtitle"
-                              value={hc.subtitle || ''}
-                              onChange={(e) => updateHeroCard(idx, 'subtitle', e.target.value)}
-                            />
-                          </div>
+                          <div className="adm-subblock-title">Tag 0{idx + 1}</div>
+                          <input
+                            className="adm-input"
+                            placeholder="Tag label"
+                            value={hc.title || ''}
+                            onChange={(e) => updateHeroCard(idx, 'title', e.target.value)}
+                          />
                         </div>
                       );
                     })}
@@ -1355,81 +1428,166 @@ export default function AdminPanel({ onExitAdmin }) {
             </form>
           )}
 
-          {/* 03. Scope & Services */}
+          {/* 03. About, Services, Categories & FAQs */}
           {activeTab === 'about' && (
             <form onSubmit={handleSaveCurrentSite} className="adm-card">
               <div className="adm-card-header">
                 <div>
-                  <h2 className="adm-card-title">03. Scope &amp; Services (4 Cards)</h2>
+                  <h2 className="adm-card-title">03. About Us, Categories, Services &amp; FAQs</h2>
                   <p className="adm-card-subtitle">
-                    Matches the Scope of Services &amp; Operations section and the 4 service cards on Rehman Global Trading LLC.
+                    Edit About Us paragraphs, the 4 visual category cards, the 4 Bento Service cards (01–04), and all FAQs.
                   </p>
                 </div>
               </div>
 
               <div className="adm-form-grid">
                 <div className="adm-field">
-                  <label className="adm-label">3.1 Section Top Eyebrow</label>
+                  <label className="adm-label">3.1 About Us Eyebrow</label>
                   <input
                     className="adm-input"
-                    placeholder="Scope of Services & Operations"
+                    placeholder="About Us"
                     value={draftConfig.about?.eyebrow || ''}
                     onChange={(e) => updateConfigField('about.eyebrow', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">3.2 Section Heading</label>
+                  <label className="adm-label">3.2 About Us Heading</label>
                   <input
                     className="adm-input"
-                    placeholder="Wholesale Trade, E-Commerce & Product Sourcing"
+                    placeholder="Company Overview & Mission"
                     value={draftConfig.about?.heading || ''}
                     onChange={(e) => updateConfigField('about.heading', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.3 Company Scope / Mission Statement</label>
+                  <label className="adm-label">3.3 About Us Paragraph 1 (Mission &amp; Legal Scope)</label>
                   <textarea
                     className="adm-textarea"
-                    rows={4}
+                    rows={3}
                     value={draftConfig.about?.mission || ''}
                     onChange={(e) => updateConfigField('about.mission', e.target.value)}
                   />
-                  <span className="adm-help">
-                    Shown in the Scope &amp; Services header and the Core Business Scope card in Contact Us
-                  </span>
+                </div>
+
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label">3.4 About Us Paragraph 2 (Leadership &amp; Amazon FBA)</label>
+                  <textarea
+                    className="adm-textarea"
+                    rows={2}
+                    value={draftConfig.about?.sourcingNote || ''}
+                    onChange={(e) => updateConfigField('about.sourcingNote', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">3.5 About CTA Button Text</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Learn more"
+                    value={draftConfig.about?.ctaButton || ''}
+                    onChange={(e) => updateConfigField('about.ctaButton', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">3.6 Feature Banner Center Title</label>
+                  <input
+                    className="adm-input"
+                    placeholder="DAILY NEW DEALS LLC"
+                    value={draftConfig.about?.bannerEyebrow || ''}
+                    onChange={(e) => updateConfigField('about.bannerEyebrow', e.target.value)}
+                  />
+                </div>
+
+                {/* 4 Visual Category Cards */}
+                <div className="adm-field adm-field-full">
+                  <label className="adm-label" style={{ marginBottom: '4px' }}>
+                    3.7 Four Visual Category Cards (hair, body, face, other)
+                  </label>
+                  <div className="adm-form-grid" style={{ gap: '12px' }}>
+                    {[0, 1, 2, 3].map((idx) => {
+                      const cat = draftConfig.categoryCards?.[idx] || { label: '', image: '' };
+                      return (
+                        <div key={idx} className="adm-subblock">
+                          <div className="adm-subblock-title">Category 0{idx + 1}</div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            <input
+                              className="adm-input"
+                              placeholder="Category Label (e.g. hair)"
+                              value={cat.label || ''}
+                              onChange={(e) => updateCategoryCard(idx, 'label', e.target.value)}
+                            />
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                              <input
+                                className="adm-input adm-mono"
+                                style={{ flex: 1 }}
+                                placeholder="/images/cat-hair.jpg"
+                                value={cat.image || ''}
+                                onChange={(e) => updateCategoryCard(idx, 'image', e.target.value)}
+                              />
+                              <label className="adm-btn adm-btn-secondary adm-btn-sm" style={{ cursor: 'pointer' }}>
+                                <span>Upload</span>
+                                <input
+                                  type="file"
+                                  accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.avif"
+                                  onChange={(e) => handleSectionImageUpload(e, (url) => updateCategoryCard(idx, 'image', url))}
+                                  style={{ display: 'none' }}
+                                />
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Services Bento Section */}
+                <div className="adm-field">
+                  <label className="adm-label">3.8 Services Section Eyebrow</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Scope of Operations"
+                    value={draftConfig.about?.servicesEyebrow || ''}
+                    onChange={(e) => updateConfigField('about.servicesEyebrow', e.target.value)}
+                  />
+                </div>
+
+                <div className="adm-field">
+                  <label className="adm-label">3.9 Services Section Heading</label>
+                  <input
+                    className="adm-input"
+                    placeholder="Our Services"
+                    value={draftConfig.about?.servicesHeading || ''}
+                    onChange={(e) => updateConfigField('about.servicesHeading', e.target.value)}
+                  />
                 </div>
 
                 <div className="adm-field adm-field-full">
                   <label className="adm-label" style={{ marginBottom: '4px' }}>
-                    3.4 Four Core Service Cards (01 to 04)
+                    3.10 Services Bento Cards (01 to 04)
                   </label>
                   <div className="adm-form-grid" style={{ gap: '12px' }}>
                     {[0, 1, 2, 3].map((idx) => {
-                      const card = draftConfig.about?.cards?.[idx] || { title: '', description: '', badge: '' };
+                      const card = draftConfig.about?.cards?.[idx] || { title: '', description: '' };
                       return (
                         <div key={idx} className="adm-subblock">
-                          <div className="adm-subblock-title">Card 0{idx + 1}</div>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                          <div className="adm-subblock-title">Service 0{idx + 1}</div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                             <input
                               className="adm-input"
-                              placeholder="Card Title"
+                              placeholder="Service Title"
                               value={card.title || ''}
                               onChange={(e) => updateAboutCard(idx, 'title', e.target.value)}
                             />
                             <textarea
                               className="adm-textarea"
-                              rows={3}
-                              placeholder="Card Description"
+                              rows={2}
+                              placeholder="Service Description"
                               value={card.description || ''}
                               onChange={(e) => updateAboutCard(idx, 'description', e.target.value)}
-                            />
-                            <input
-                              className="adm-input"
-                              placeholder="Bottom Badge (e.g. Consumer Goods & Lawful Products)"
-                              value={card.badge || ''}
-                              onChange={(e) => updateAboutCard(idx, 'badge', e.target.value)}
                             />
                           </div>
                         </div>
@@ -1438,34 +1596,91 @@ export default function AdminPanel({ onExitAdmin }) {
                   </div>
                 </div>
 
+                {/* FAQs Editor */}
                 <div className="adm-field">
-                  <label className="adm-label">3.5 Bottom Banner Eyebrow</label>
+                  <label className="adm-label">3.11 FAQs Eyebrow</label>
                   <input
                     className="adm-input"
-                    placeholder="Brands, Suppliers & Trade Partners"
-                    value={draftConfig.about?.bannerEyebrow || ''}
-                    onChange={(e) => updateConfigField('about.bannerEyebrow', e.target.value)}
+                    value={draftConfig.faqSection?.eyebrow || ''}
+                    onChange={(e) => updateConfigField('faqSection.eyebrow', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field">
-                  <label className="adm-label">3.6 Bottom Banner Button Text</label>
+                  <label className="adm-label">3.12 FAQs Heading</label>
                   <input
                     className="adm-input"
-                    placeholder="Connect With Us"
-                    value={draftConfig.about?.ctaButton || ''}
-                    onChange={(e) => updateConfigField('about.ctaButton', e.target.value)}
+                    value={draftConfig.faqSection?.heading || ''}
+                    onChange={(e) => updateConfigField('faqSection.heading', e.target.value)}
                   />
                 </div>
 
                 <div className="adm-field adm-field-full">
-                  <label className="adm-label">3.7 Bottom Banner Heading</label>
-                  <textarea
-                    className="adm-textarea"
-                    rows={2}
-                    value={draftConfig.about?.bannerTitle || ''}
-                    onChange={(e) => updateConfigField('about.bannerTitle', e.target.value)}
-                  />
+                  <label className="adm-label">3.13 FAQs Left Side Image</label>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                    <input
+                      className="adm-input adm-mono"
+                      style={{ flex: 1 }}
+                      value={draftConfig.faqSection?.image || ''}
+                      onChange={(e) => updateConfigField('faqSection.image', e.target.value)}
+                    />
+                    <label className="adm-btn adm-btn-secondary adm-btn-sm" style={{ cursor: 'pointer' }}>
+                      <span>Upload</span>
+                      <input
+                        type="file"
+                        accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.svg,.avif"
+                        onChange={(e) => handleSectionImageUpload(e, (url) => updateConfigField('faqSection.image', url))}
+                        style={{ display: 'none' }}
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="adm-field adm-field-full">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <label className="adm-label" style={{ margin: 0 }}>
+                      3.14 FAQ Items ({(draftConfig.faqSection?.items || []).length})
+                    </label>
+                    <button
+                      type="button"
+                      className="adm-btn adm-btn-secondary adm-btn-sm"
+                      onClick={addFaqItem}
+                    >
+                      + Add FAQ
+                    </button>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {(draftConfig.faqSection?.items || []).map((faq, idx) => (
+                      <div key={idx} className="adm-subblock">
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                          <span className="adm-subblock-title" style={{ margin: 0 }}>FAQ #{idx + 1}</span>
+                          <button
+                            type="button"
+                            className="adm-btn adm-btn-secondary adm-btn-sm"
+                            style={{ color: '#b91c1c' }}
+                            onClick={() => removeFaqItem(idx)}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          <input
+                            className="adm-input"
+                            placeholder="Question"
+                            value={faq.q || ''}
+                            onChange={(e) => updateFaqItem(idx, 'q', e.target.value)}
+                          />
+                          <textarea
+                            className="adm-textarea"
+                            rows={2}
+                            placeholder="Answer"
+                            value={faq.a || ''}
+                            onChange={(e) => updateFaqItem(idx, 'a', e.target.value)}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </form>

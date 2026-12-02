@@ -8,36 +8,28 @@ export default function ServicesSection() {
   const cards = config.about?.cards || [];
 
   const s1 = {
-    title: cards[0]?.title && cards[0].title.length > 5
-      ? cards[0].title
-      : "Wholesale Trade & Distribution",
+    title: cards[0]?.title || "Wholesale Trade & Distribution",
     desc:
       cards[0]?.description ||
       "Engaging in wholesale trade and distribution of consumer goods and lawful products with authorized brand and supplier partners.",
   };
 
   const s2 = {
-    title: cards[1]?.title && cards[1].title.length > 5
-      ? cards[1].title
-      : "Product Sourcing & General Trading",
+    title: cards[1]?.title || "Product Sourcing & General Trading",
     desc:
       cards[1]?.description ||
       "Product sourcing, import, export, and general trading of consumer goods across verified supply channels.",
   };
 
   const s3 = {
-    title: cards[2]?.title && cards[2].title.length > 5
-      ? cards[2].title
-      : "E-Commerce & Amazon FBA Retail",
+    title: cards[2]?.title || "E-Commerce & Amazon FBA Retail",
     desc:
       cards[2]?.description ||
       "Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced from brands and distributors.",
   };
 
   const s4 = {
-    title: cards[3]?.title && cards[3].title.length > 5
-      ? cards[3].title
-      : "Private Label & Brand Growth",
+    title: cards[3]?.title || "Private Label & Brand Growth",
     desc:
       cards[3]?.description ||
       "Building and managing private label consumer product branding alongside our wholesale trade, import, and export operations.",
@@ -55,17 +47,17 @@ export default function ServicesSection() {
           <div className="col-span-4 rounded-3xl overflow-hidden bg-[#edd3c1] aspect-square md:aspect-auto min-h-[110px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/cat-face.jpg"
+              src={config.categoryCards?.[2]?.image || "/images/cat-face.jpg"}
               alt="Wholesale Sourcing"
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="col-span-8 rounded-3xl bg-[#d06b1f] text-white p-6 flex flex-col justify-center">
+          <div className="col-span-8 rounded-3xl bg-[#d06b1f] text-white p-5 sm:p-6 flex flex-col justify-center">
             <span className="text-[11px] uppercase tracking-widest text-white/80 font-medium">
-              Scope of Operations
+              {config.about?.servicesEyebrow || "Scope of Operations"}
             </span>
             <h2 className="text-xl sm:text-2xl font-semibold tracking-tight mt-1">
-              Our Services
+              {config.about?.servicesHeading || "Our Services"}
             </h2>
           </div>
         </div>
@@ -110,7 +102,7 @@ export default function ServicesSection() {
           <div className="rounded-3xl overflow-hidden bg-[#edd3c1] h-28 sm:h-32">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/cat-hair.jpg"
+              src={config.categoryCards?.[0]?.image || "/images/cat-hair.jpg"}
               alt="Private Label & Distribution"
               className="w-full h-full object-cover"
             />

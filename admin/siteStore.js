@@ -47,31 +47,75 @@ export const baseSiteConfig = {
       'Under the leadership of Yasir Bashir, DAILY NEW DEALS LLC partners directly with authorized brands, manufacturers, and verified distributors to operate and scale our retail operations on Amazon through the Amazon FBA Wholesale model.',
     b2bNote:
       'Wholesale trade, product sourcing, and Amazon FBA distribution across verified supply channels.',
+    servicesEyebrow: 'Scope of Operations',
+    servicesHeading: 'Our Services',
     cards: [
       {
-        title: 'hair',
-        description: 'Hair care & personal care wholesale lines sourced from authorized brand partners.',
+        title: 'Wholesale Trade & Distribution',
+        description:
+          'Engaging in wholesale trade and distribution of consumer goods and lawful products with authorized brand and supplier partners.',
         badge: 'Amazon FBA Wholesale',
       },
       {
-        title: 'body',
-        description: 'Body care, scrubs, and daily consumer essentials for retail distribution.',
+        title: 'Product Sourcing & General Trading',
+        description:
+          'Product sourcing, import, export, and general trading of consumer goods across verified supply channels.',
         badge: 'Amazon FBA Wholesale',
       },
       {
-        title: 'face',
-        description: 'Skincare and facial care products procured through verified wholesale channels.',
+        title: 'E-Commerce & Amazon FBA Retail',
+        description:
+          'Operating e-commerce and retail sales on Amazon under the Amazon FBA Wholesale model using inventory sourced from brands and distributors.',
         badge: 'Amazon FBA Wholesale',
       },
       {
-        title: 'other',
-        description: 'Private label consumer goods, import, export, and general trading.',
+        title: 'Private Label & Brand Growth',
+        description:
+          'Building and managing private label consumer product branding alongside our wholesale trade, import, and export operations.',
         badge: 'Amazon FBA Wholesale',
       },
     ],
     bannerEyebrow: 'DAILY NEW DEALS LLC',
     bannerTitle: 'Peach Lip Scrub',
     ctaButton: 'Learn more',
+  },
+
+  heroImage: '/images/hero.jpg',
+  bannerImage: '/images/banner-scrub.jpg',
+
+  categoryCards: [
+    { label: 'hair', image: '/images/cat-hair.jpg' },
+    { label: 'body', image: '/images/cat-body.jpg' },
+    { label: 'face', image: '/images/cat-face.jpg' },
+    { label: 'other', image: '/images/cat-other.jpg' },
+  ],
+
+  faqSection: {
+    eyebrow: 'Questions & Quality Standards',
+    heading: 'Frequently Asked Questions',
+    image: '/images/banner-scrub.jpg',
+    items: [
+      {
+        q: 'Are all products sourced from authorized brands & distributors?',
+        a: 'Yes. DAILY NEW DEALS LLC procures consumer goods and personal care products exclusively through authorized brand partners and verified wholesale distributors with full supply-chain documentation.',
+      },
+      {
+        q: 'Do you supply retail-ready and Amazon FBA compliant inventory?',
+        a: 'All products in our catalog—including lip care, body scrubs, hair care, and facial serums—are prepared to meet retail and Amazon FBA wholesale quality and packaging standards.',
+      },
+      {
+        q: 'Can brands and suppliers partner for wholesale or private label?',
+        a: 'Yes. Alongside wholesale trade and distribution, DAILY NEW DEALS LLC collaborates on product sourcing, private label branding, import, export, and general trading.',
+      },
+      {
+        q: 'How can I request wholesale pricing or bulk case quantities?',
+        a: 'Click any product to view its detail page, add items to your Inquiry Bag, or submit a direct inquiry through the contact form below. Our purchasing team responds promptly.',
+      },
+      {
+        q: 'What product categories do you currently focus on?',
+        a: 'Our active catalog covers lip care, body care, hair care, facial skincare, and curated multi-pack consumer essentials ready for e-commerce and retail distribution.',
+      },
+    ],
   },
 
   heroCards: [
@@ -329,6 +373,19 @@ export function mergeWithDefaultConfig(partialConfig = {}) {
       ...(incoming.testimonial || {}),
     },
     products: Array.isArray(incoming.products) ? incoming.products : base.products,
+    categoryCards: Array.isArray(incoming.categoryCards)
+      ? base.categoryCards.map((c, idx) => ({
+          ...c,
+          ...(incoming.categoryCards?.[idx] || {}),
+        }))
+      : base.categoryCards,
+    faqSection: {
+      ...base.faqSection,
+      ...(incoming.faqSection || {}),
+      items: Array.isArray(incoming.faqSection?.items)
+        ? incoming.faqSection.items
+        : base.faqSection.items,
+    },
     theme: {
       ...base.theme,
       ...(incoming.theme || {}),
